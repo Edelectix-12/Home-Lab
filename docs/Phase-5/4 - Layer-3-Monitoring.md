@@ -209,6 +209,8 @@ Click Save at the bottom of the form. Repeat steps 2 and 3 for each remaining se
 
 <img width="2136" height="1075" alt="image" src="https://github.com/user-attachments/assets/4ae521e4-15c8-45e0-a2d9-719d48afb48f" />
 
+---
+
 ### Test 2: Node Exporter Metrics Endpoint & Prometheus Scrape Targets
 
 - Procedure: Run the following command on your Linux host to confirm that Node Exporter is exposing host OS and hardware metrics on port 9100:
@@ -252,14 +254,80 @@ CPU usage percentage:
 
 <img width="2137" height="1005" alt="image" src="https://github.com/user-attachments/assets/11e10357-bf75-46cb-b334-08649dff3c0e" />
 
+---
 
 ### Test 3: Grafana Data Source, Node Exporter Dashboard & Dashy Integration
 
-- Procedure: Logged into Grafana (http://192.168.0.100:3000 with admin/admin), added http://prometheus:9090 as a data source, imported dashboard 1860 (Node Exporter), and added Grafana and Prometheus entries under the Monitoring section in Dashy's conf.yml.
+1. Logged into Grafana (http://192.168.0.100:3000 with admin/admin), added http://prometheus:9090 as a data source, imported dashboard 1860 (Node Exporter), and added Grafana and Prometheus entries under the Monitoring section in Dashy's conf.yml.
 
 <img width="1265" height="974" alt="image" src="https://github.com/user-attachments/assets/c2172499-d0b8-441b-8152-c74ac87edc94" />
 
-- Result: Prometheus connected successfully as a data source, Grafana rendered host telemetry dashboards, and Dashy exposed direct links to Uptime Kuma, Grafana, and Prometheus.
+Connect Prometheus as a Data Source:
+
+- In the left-hand sidebar, navigate to Connections -> Data sources -> Add data source.
+
+- Select Prometheus from the list.
+
+<img width="1649" height="795" alt="image" src="https://github.com/user-attachments/assets/bc2c6eb9-a9f4-4b76-b959-99cc88c966e3" />
+
+- Under Connection, enter the internal Docker service URL: ```http://prometheus:9090```
+
+<img width="680" height="652" alt="image" src="https://github.com/user-attachments/assets/6f579ce5-41d5-4d83-afbb-495458a3fc6f" />
+
+- Scroll to the bottom and click Save & test.
+
+<img width="355" height="216" alt="image" src="https://github.com/user-attachments/assets/2075d09f-d8fe-499e-8ad8-1feacdf260c4" />
+
+A green confirmation banner reads "Successfully queried the Prometheus API."
+
+<img width="1786" height="245" alt="image" src="https://github.com/user-attachments/assets/02dad8f6-344a-406b-96c5-0075aaba1620" />
+
+2. Import the Node Exporter Full Dashboard (ID 1860):
+
+- In the left-hand sidebar, go to Dashboards -> click New -> select Import.
+
+<img width="2138" height="785" alt="image" src="https://github.com/user-attachments/assets/892094ff-7f07-4528-b291-0ec714fce3ec" />
+
+- In the Find and import dashboards field, type 1860 and click Load.
+
+<img width="647" height="326" alt="image" src="https://github.com/user-attachments/assets/09d8232a-e517-4de2-9560-0ceda9a3ebb9" />
+
+- Select your Prometheus data source from the dropdown menu at the bottom and click Import.
+
+<img width="1226" height="732" alt="image" src="https://github.com/user-attachments/assets/c3dc815f-5a3a-41af-a3a7-062a3bbb8d4d" />
+
+Expected result: The Node Exporter Full dashboard loads and displays real-time host metrics (CPU, memory, disk, and network utilization).
+
+<img width="2115" height="1310" alt="image" src="https://github.com/user-attachments/assets/45ec19a6-e9e7-46a3-9274-421343e75803" />
+
+---
+
+### Verify Monitoring Links in Dashy (conf.yml):
+
+Confirm that ```~/homelab/dashy/user-data/conf.yml``` contains the Monitoring section pointing to all three Layer 3 interfaces:
+   
+   - name: Monitoring
+      icon: fas fa-chart-line
+      items:
+        - title: Uptime Kuma
+          description: Monitoring Application
+          icon: hl-uptime-kuma
+          url: http://192.168.0.100:3001
+        - title: Grafana
+          description: Monitoring dashboards
+          icon: hl-grafana
+          url: http://192.168.0.100:3000
+        - title: Prometheus
+          description: Metrics database
+          icon: hl-prometheus
+          url: http://192.168.0.100:9090
+
+  <img width="859" height="663" alt="image" src="https://github.com/user-attachments/assets/5aef7050-9f4b-4d25-a541-bb260fd53b33" />
+
+
+  Open [http://192.168.0.100:8080] and verify that Uptime Kuma, Grafana, and Prometheus are correctly placed
+
+  <img width="2076" height="440" alt="image" src="https://github.com/user-attachments/assets/9d47c60d-f24c-4ce2-84b4-5c1aa309ca9b" />
 
 ---
 
@@ -270,4 +338,12 @@ Layer 3 (docker-compose-v3.yml) completes the service availability and host obse
 - Service & Host Telemetry: Uptime Kuma monitors application availability while Node Exporter exposes host OS metrics scraped by Prometheus and visualized in Grafana.
 
 - Unified Navigation: All monitoring interfaces remain accessible from Dashy (conf.yml), keeping the homelab ready for subsequent application layers (such as media services).
+---
 
+Sources: 
+
+- https://github.com/awesome-foss/awesome-sysadmin#monitoring--status-pages
+- https://github.com/louislam/uptime-kuma
+- https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/
+- https://prometheus.io/docs/prometheus/latest/installation/
+- https://github.com/prometheus/node_exporter
