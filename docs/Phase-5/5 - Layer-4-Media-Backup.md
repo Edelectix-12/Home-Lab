@@ -316,7 +316,11 @@ Check on the host that encrypted backup archives (.dblock.zip.aes, .dindex.zip.a
       statusCheck: true
 ```
 
-<img width="730" height="756" alt="image" src="https://github.com/user-attachments/assets/46173b50-da66-4da6-92de-e2f2066317dd" />
+<img width="706" height="748" alt="image" src="https://github.com/user-attachments/assets/0f2d6ad1-7112-40ff-8bd2-a3eee5f77704" />
+
+Now reset dashy to confirm the changes: ```sudo docker restart dashy```
+
+<img width="2126" height="486" alt="image" src="https://github.com/user-attachments/assets/bddc9020-fd42-4622-b8fd-c93cc1fec65a" />
 
 ---
 
