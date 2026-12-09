@@ -16,7 +16,7 @@ All services communicate over the external `homelab-network` bridge with persist
 
 First we need to create the file in the compose-versions directory with: nano docker-compose-v3.yml
 
-In compose-versions/docker-compose-v2.yml, we are going to add the 4 services to monitoring the host and the rest of the services connected to the shared homelab-network:
+In compose-versions/docker-compose-v3.yml, we are going to add the 4 services to monitoring the host and the rest of the services connected to the shared homelab-network:
 
 ```
 services:
